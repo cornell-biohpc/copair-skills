@@ -1,0 +1,35 @@
+name: Report a skill or documentation problem
+description: Report an error, unclear behavior, outdated guidance, or other problem.
+title: "[Problem] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is the problem?
+      description: Describe what you observed and why it may be a problem.
+    validations:
+      required: true
+
+  - type: input
+    id: skill
+    attributes:
+      label: Skill or file
+      description: Name the affected skill or file, if applicable.
+    validations:
+      required: false
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can it be reproduced?
+      description: Provide a small safe example when possible. Do not include confidential data or credentials.
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should happen instead?
+    validations:
+      required: false

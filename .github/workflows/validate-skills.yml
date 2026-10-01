@@ -1,0 +1,75 @@
+name: Validate CoPAIR skills
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install validation dependencies
+        run: python -m pip install --upgrade pyyaml jsonschema
+
+      - name: Validate skill metadata and required files
+        shell: python
+        run: |
+          from pathlib import Path
+          import sys
+          import yaml
+          from jsonschema import Draft202012Validator, FormatChecker
+
+          root = Path(".")
+          schema_path = root / "schemas" / "copair-skill-schema.yaml"
+
+          with schema_path.open(encoding="utf-8") as handle:
+              schema = yaml.safe_load(handle)
+
+          validator = Draft202012Validator(schema, format_checker=FormatChecker())
+          errors_found = False
+
+          skill_root = root / "skills"
+
+          for metadata_path in sorted(skill_root.glob("*/*/copair.yaml")):
+              skill_dir = metadata_path.parent
+              print(f"Checking {skill_dir}")
+
+              for required in ("SKILL.md", "README.md", "copair.yaml"):
+                  if not (skill_dir / required).is_file():
+                      print(f"ERROR: {skill_dir} is missing {required}")
+                      errors_found = True
+
+              with metadata_path.open(encoding="utf-8") as handle:
+                  metadata = yaml.safe_load(handle)
+
+              for error in sorted(validator.iter_errors(metadata), key=lambda e: list(e.path)):
+                  location = ".".join(str(p) for p in error.path) or "<root>"
+                  print(f"ERROR: {metadata_path}: {location}: {error.message}")
+                  errors_found = True
+
+              expected_name = skill_dir.name
+              if isinstance(metadata, dict) and metadata.get("name") != expected_name:
+                  print(
+                      f"ERROR: {metadata_path}: name '{metadata.get('name')}' "
+                      f"does not match directory '{expected_name}'"
+                  )
+                  errors_found = True
+
+          if errors_found:
+              sys.exit(1)
+
+          print("Validation completed successfully.")

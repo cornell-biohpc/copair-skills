@@ -1,0 +1,12 @@
+# CoPAIR CODEOWNERS
+#
+# Add real GitHub users or teams after the organization teams are created.
+# Examples:
+#
+# /skills/genomics/                  @Cornell-BioHPC/copair-genomics
+# /skills/proteomics-metabolomics/   @Cornell-BioHPC/copair-proteomics
+# /skills/imaging/                   @Cornell-BioHPC/copair-imaging
+# /skills/structural-biology/        @Cornell-BioHPC/copair-structure
+# /skills/general/                   @Cornell-BioHPC/copair-maintainers
+# /schemas/                          @Cornell-BioHPC/copair-maintainers
+# /.github/                          @Cornell-BioHPC/copair-maintainers

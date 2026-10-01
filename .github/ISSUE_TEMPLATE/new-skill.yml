@@ -1,0 +1,66 @@
+name: Propose a new skill
+description: Propose a research task that could become a CoPAIR skill.
+title: "[Skill proposal] "
+labels:
+  - skill-proposal
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to describe the research problem before building the skill.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Research problem
+      description: What recurring research problem should this skill address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: users
+    attributes:
+      label: Intended users
+      description: Who would use this skill?
+    validations:
+      required: true
+
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      description: What information, files, or context would the skill need?
+    validations:
+      required: true
+
+  - type: textarea
+    id: outputs
+    attributes:
+      label: Expected output
+      description: What should the skill produce?
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current workflow
+      description: How is this task performed now?
+    validations:
+      required: false
+
+  - type: textarea
+    id: human
+    attributes:
+      label: Human scientific judgment
+      description: Which parts of the task should remain under researcher review?
+    validations:
+      required: true
+
+  - type: textarea
+    id: evaluation
+    attributes:
+      label: How could the skill be evaluated?
+      description: What evidence or test cases could show that the skill is behaving appropriately?
+    validations:
+      required: false
