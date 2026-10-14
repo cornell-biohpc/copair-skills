@@ -1,12 +1,25 @@
-# CoPAIR CODEOWNERS
+# CoPAIR Skills Incubator CODEOWNERS
+#
+# The incubator uses CODEOWNERS primarily to help route work to appropriate
+# reviewers. During the pilot, ownership rules should remain lightweight so
+# that fellows can iterate without unnecessary approval barriers.
 #
 # Add real GitHub users or teams after the organization teams are created.
-# Examples:
+#
+# Example mappings:
 #
 # /skills/genomics/                  @Cornell-BioHPC/copair-genomics
 # /skills/proteomics-metabolomics/   @Cornell-BioHPC/copair-proteomics
 # /skills/imaging/                   @Cornell-BioHPC/copair-imaging
 # /skills/structural-biology/        @Cornell-BioHPC/copair-structure
 # /skills/general/                   @Cornell-BioHPC/copair-maintainers
+#
+# Repository-level files and standards may be routed to repository stewards:
+#
+# /templates/                        @Cornell-BioHPC/copair-maintainers
 # /schemas/                          @Cornell-BioHPC/copair-maintainers
 # /.github/                          @Cornell-BioHPC/copair-maintainers
+#
+# Whether CODEOWNER approval is required should be controlled through GitHub
+# branch/ruleset settings. For the incubator, consider advisory review rather
+# than mandatory approval for every development change.

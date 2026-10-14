@@ -1,55 +1,70 @@
-# Contributing to CoPAIR Skills
+# Contributing to the CoPAIR Skills Incubator
 
-Thank you for contributing to the CoPAIR skill collection.
+The CoPAIR Skills Incubator is a collaborative development space for experimental and in-progress Agent Skills.
 
-This repository is the **curated** CoPAIR collection. New or highly experimental skills should normally begin in the `copair-skills-incubator` repository and be promoted here after appropriate testing and review.
+You do **not** need to have a finished or validated skill before contributing.
 
-## Before contributing
+## Before starting
 
 Please read:
 
 1. [Creating a CoPAIR Skill](docs/creating-a-skill.md)
 2. [Testing a Skill](docs/testing-a-skill.md)
 3. [Data Safety](docs/data-safety.md)
-4. [Review Checklist](docs/review-checklist.md)
-5. [Governance](GOVERNANCE.md)
 
-## Contributions that are welcome
-
-Contributions may include:
-
-- new validated skills;
-- improvements to existing skills;
-- new evaluation cases;
-- corrections to scientific or technical guidance;
-- improved documentation;
-- new references;
-- maintenance of scripts or dependencies; and
-- deprecation or replacement of outdated skills.
-
-## Contribution workflow
-
-For most changes:
-
-1. Create a branch from `main`.
-2. Make the change on your branch.
-3. Test the change.
-4. Open a pull request.
-5. Complete the pull-request checklist.
-6. Respond to reviewer comments.
-7. A maintainer merges the pull request after required review.
-
-Do not push directly to `main` unless repository maintainers explicitly establish a different policy.
-
-## Adding a skill
-
-A new skill should be created from:
+When you begin a new skill, use:
 
 ```text
 templates/skill-template/
 ```
 
-Place the copied directory in the appropriate scientific area:
+## Typical workflow
+
+A simple development workflow is:
+
+```text
+Identify research problem
+        ↓
+Create skill from template
+        ↓
+Develop on a branch
+        ↓
+Test and revise
+        ↓
+Open pull request
+        ↓
+Get feedback / peer testing
+        ↓
+Candidate review
+        ↓
+Domain and technical review
+        ↓
+Promotion when ready
+```
+
+## Step 1: Define the research problem
+
+Before writing the skill, be able to explain:
+
+- What research problem are you trying to solve?
+- Who would use the skill?
+- What inputs are needed?
+- What should the skill produce?
+- How is the task currently done?
+- Which decisions require scientific judgment?
+- How could you tell whether the skill is working correctly?
+
+The scientific workflow is more important than the AI terminology.
+
+## Step 2: Create the skill
+
+Copy:
+
+```text
+templates/skill-template/
+```
+
+into the appropriate area:
 
 ```text
 skills/general/
@@ -59,44 +74,91 @@ skills/imaging/
 skills/structural-biology/
 ```
 
-At minimum, a submitted skill should contain:
+Rename the copied folder using a short lowercase, hyphen-separated skill name.
+
+For example:
 
 ```text
-SKILL.md
-README.md
-copair.yaml
+skills/genomics/sequencing-qc-interpreter/
 ```
 
-Evaluation material should be included before a skill is considered for validation or release.
+New skills should normally begin with:
 
-## Scope
+```yaml
+status: experimental
+```
 
-Prefer skills that perform a **specific, repeatable task**.
+## Step 3: Develop on a branch
 
-A skill such as:
+Create a branch for your work rather than editing `main` directly.
+
+A branch name might be:
 
 ```text
-rnaseq-qc
+add-sequencing-qc-skill
 ```
 
-is usually easier to understand, evaluate, and reuse than:
+or:
 
 ```text
-analyze-my-entire-rnaseq-project
+update-fasta-summary-evals
 ```
 
-Large workflows can often be represented as several smaller skills.
+If you are unfamiliar with Git branches or pull requests, ask for help. Git expertise is not a prerequisite for contributing to CoPAIR.
+
+## Step 4: Test as you develop
+
+You do not need to wait until the skill is complete before testing it.
+
+Try:
+
+- a straightforward case;
+- a case containing an important problem;
+- an ambiguous or difficult case.
+
+Record what failed and revise the skill.
+
+See [Testing a Skill](docs/testing-a-skill.md).
+
+## Step 5: Open a pull request
+
+A pull request in the incubator can be used for more than final approval.
+
+Open one when you want:
+
+- scientific feedback;
+- technical help;
+- evaluation help;
+- help with repository structure;
+- another fellow to try the skill;
+- review for Candidate status.
+
+The pull-request template asks what kind of help you want.
+
+## What is acceptable in the incubator?
+
+Incomplete work is expected.
+
+A skill may still have:
+
+- unfinished documentation;
+- incomplete evaluation cases;
+- open scientific questions;
+- prototype scripts;
+- known limitations.
+
+However, even experimental skills must follow repository security and data-safety rules.
 
 ## Scientific responsibility
 
-Contributors are responsible for ensuring that:
+Contributors should:
 
-- scientific guidance is appropriate for the stated scope;
-- observations are distinguished from interpretations;
-- known limitations are documented;
-- human-review points are explicit;
-- references are provided when important to the workflow; and
-- claims are not presented as validated beyond the available evidence.
+- distinguish observations from interpretations;
+- document important assumptions;
+- identify known limitations;
+- make human-review points explicit;
+- avoid overstating validation; and
+- seek domain review when scientific judgment is central to the skill.
 
 ## Data and credentials
 
@@ -108,25 +170,40 @@ Never commit:
 - protected health information;
 - restricted human-subject data;
 - confidential research data;
-- unapproved unpublished datasets; or
-- large raw research datasets that do not belong in Git.
+- unapproved unpublished datasets.
 
 See [Data Safety](docs/data-safety.md).
 
 ## Scripts
 
-Code is optional. If a skill includes scripts:
+Scripts are optional.
 
-- explain why each script is needed;
-- document software dependencies;
-- make behavior reproducible;
+If your skill includes code:
+
+- explain what the script does;
+- document dependencies;
 - avoid destructive actions by default;
-- do not embed credentials;
-- include test cases when practical; and
-- obtain appropriate technical review before release.
+- do not embed secrets;
+- test it when practical;
+- ask for technical review before promotion.
 
-## Review
+You do not need to be a programmer to define a useful skill. If the workflow would benefit from a script, another fellow, BioHPC staff member, or an AI coding agent may be able to help implement it.
 
-Scientific skills should be reviewed by someone with relevant domain expertise. Skills involving BioHPC, BioSlurm, external services, code execution, or security-sensitive behavior may also require technical review by BioHPC staff.
+## Becoming a Candidate
 
-See [GOVERNANCE.md](GOVERNANCE.md) for roles and maturity levels.
+A skill may be ready for **Candidate** status when:
+
+- the task and scope are clear;
+- `SKILL.md` contains a usable workflow;
+- required inputs and expected outputs are defined;
+- important limitations are documented;
+- human-review points are identified;
+- the author has tested the skill on representative cases.
+
+Candidate does **not** mean released or validated. It means the skill is ready for independent testing and review.
+
+## Promotion to `copair-skills`
+
+When a Candidate skill has received appropriate peer, domain, and technical review, it may be considered for promotion to the curated repository.
+
+See [Promoting a Skill](docs/promoting-a-skill.md).
